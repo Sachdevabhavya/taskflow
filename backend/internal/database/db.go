@@ -19,7 +19,6 @@ func New(host, port, user, password, dbname string) (*sql.DB, error) {
 		return nil, err
 	}
 
-	// Ping the database to verify the connection is actually alive
 	if err := db.Ping(); err != nil {
 		return nil, err
 	}

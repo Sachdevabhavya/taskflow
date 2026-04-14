@@ -1,4 +1,3 @@
-// cmd/api/main.go
 package main
 
 import (
@@ -11,7 +10,6 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
-	// Ensure these paths perfectly match your module setup
 	"github.com/Sachdevabhavya/taskflow/backend/internal/database"
 	"github.com/Sachdevabhavya/taskflow/backend/internal/handler"
 	"github.com/Sachdevabhavya/taskflow/backend/internal/middleware"
@@ -19,16 +17,13 @@ import (
 )
 
 func main() {
-	// Initialize logging
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
 	slog.SetDefault(logger)
 
-	// Load .env
 	if err := godotenv.Load(); err != nil {
 		slog.Warn("No .env file found or error reading it")
 	}
 
-	// Fetch DB config
 	dbHost := os.Getenv("DB_HOST")
 	dbPort := os.Getenv("DB_PORT")
 	dbUser := os.Getenv("DB_USER")
@@ -98,7 +93,6 @@ func main() {
 
 	slog.Info("Shutting down server gracefully...")
 
-	// Give the server 5 seconds to finish processing current requests
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 

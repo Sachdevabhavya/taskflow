@@ -1,4 +1,3 @@
-// backend/internal/util/password.go
 package util
 
 import "golang.org/x/crypto/bcrypt"

@@ -1,4 +1,3 @@
-// backend/internal/handler/project.go
 package handler
 
 import (
@@ -62,7 +61,6 @@ func (h *ProjectHandler) GetProject(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// 3. Combine them to match Appendix A format
 	response := map[string]any{
 		"id":          project.ID,
 		"name":        project.Name,

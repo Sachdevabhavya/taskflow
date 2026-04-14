@@ -1,4 +1,3 @@
-// backend/internal/handler/task.go
 package handler
 
 import (
@@ -48,7 +47,6 @@ func (h *TaskHandler) CreateTask(w http.ResponseWriter, r *http.Request) {
 func (h *TaskHandler) GetTasks(w http.ResponseWriter, r *http.Request) {
 	projectID := r.PathValue("id")
 	
-	// Read query parameters for filtering
 	status := r.URL.Query().Get("status")
 	assignee := r.URL.Query().Get("assignee")
 

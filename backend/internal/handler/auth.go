@@ -1,4 +1,3 @@
-// backend/internal/handler/auth.go
 package handler
 
 import (
@@ -27,7 +26,6 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Basic Validation
 	errors := make(map[string]string)
 	if strings.TrimSpace(req.Name) == "" { errors["name"] = "is required" }
 	if strings.TrimSpace(req.Email) == "" { errors["email"] = "is required" }
@@ -38,17 +36,14 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Hash password (cost 12 as per rubric)
 	hashedPassword, err := util.HashPassword(req.Password)
 	if err != nil {
 		util.WriteError(w, http.StatusInternalServerError, "failed to secure password")
 		return
 	}
 
-	// Save to DB
 	user, err := h.repo.CreateUser(req.Name, req.Email, hashedPassword)
 	if err != nil {
-		// Basic check for unique email violation
 		if strings.Contains(err.Error(), "unique constraint") {
 			util.WriteError(w, http.StatusConflict, "email already in use")
 			return
@@ -57,14 +52,12 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Generate JWT
 	token, err := util.GenerateToken(user.ID, user.Email)
 	if err != nil {
 		util.WriteError(w, http.StatusInternalServerError, "failed to generate token")
 		return
 	}
 
-	// Return response matching the rubric's Appendix A format
 	util.WriteJSON(w, http.StatusCreated, map[string]any{
 		"token": token,
 		"user":  user,
@@ -79,28 +72,23 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Fetch user from DB
 	user, err := h.repo.GetUserByEmail(req.Email)
 	if err != nil {
-		// Do not specify whether email or password was wrong for security reasons
 		util.WriteError(w, http.StatusUnauthorized, "invalid credentials")
 		return
 	}
 
-	// Check password
 	if !util.CheckPasswordHash(req.Password, user.Password) {
 		util.WriteError(w, http.StatusUnauthorized, "invalid credentials")
 		return
 	}
 
-	// Generate JWT
 	token, err := util.GenerateToken(user.ID, user.Email)
 	if err != nil {
 		util.WriteError(w, http.StatusInternalServerError, "failed to generate token")
 		return
 	}
 
-	// Return response
 	util.WriteJSON(w, http.StatusOK, map[string]any{
 		"token": token,
 		"user":  user,

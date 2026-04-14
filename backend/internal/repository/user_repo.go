@@ -1,4 +1,3 @@
-// backend/internal/repository/user_repo.go
 package repository
 
 import (

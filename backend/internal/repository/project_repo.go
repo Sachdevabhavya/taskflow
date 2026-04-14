@@ -1,4 +1,3 @@
-// backend/internal/repository/project_repo.go
 package repository
 
 import (
@@ -52,7 +51,6 @@ func (r *ProjectRepository) GetProjectsByUser(userID string) ([]models.Project, 
 		projects = append(projects, p)
 	}
 	
-	// Return an empty array instead of null for JSON serialization
 	if projects == nil {
 		projects = []models.Project{}
 	}

@@ -1,4 +1,3 @@
-// backend/internal/util/response.go
 package util
 
 import (

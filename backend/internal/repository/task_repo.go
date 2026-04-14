@@ -1,4 +1,3 @@
-// backend/internal/repository/task_repo.go
 package repository
 
 import (
@@ -19,7 +18,6 @@ func NewTaskRepository(db *sql.DB) *TaskRepository {
 
 // CreateTask inserts a new task
 func (r *TaskRepository) CreateTask(projectID string, req models.CreateTaskRequest) (*models.Task, error) {
-	// Default priority if not provided
 	priority := req.Priority
 	if priority == "" {
 		priority = "medium"
@@ -40,7 +38,6 @@ func (r *TaskRepository) CreateTask(projectID string, req models.CreateTaskReque
 		return nil, err
 	}
 
-	// Safely map SQL nulls back to Go pointers
 	if dbAssignee.Valid { t.AssigneeID = &dbAssignee.String }
 	if dbDueDate.Valid { t.DueDate = &dbDueDate.String }
 
@@ -54,7 +51,6 @@ func (r *TaskRepository) GetTasks(projectID, status, assigneeID string) ([]model
 	args := []any{projectID}
 	argCount := 2
 
-	// Dynamically build the SQL query based on provided filters (Rubric requirement!)
 	if status != "" {
 		query += fmt.Sprintf(` AND status = $%d`, argCount)
 		args = append(args, status)

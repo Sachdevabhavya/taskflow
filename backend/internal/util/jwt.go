@@ -1,4 +1,3 @@
-// backend/internal/util/jwt.go
 package util
 
 import (
@@ -12,7 +11,7 @@ import (
 func GenerateToken(userID, email string) (string, error) {
 	secret := os.Getenv("JWT_SECRET")
 	if secret == "" {
-		secret = "fallback_secret_do_not_use_in_prod" // Should be in your .env
+		secret = "fallback_secret_do_not_use_in_prod" 
 	}
 
 	claims := jwt.MapClaims{

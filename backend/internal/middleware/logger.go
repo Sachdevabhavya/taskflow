@@ -1,4 +1,3 @@
-// backend/internal/middleware/logger.go
 package middleware
 
 import (
@@ -12,7 +11,6 @@ func RequestLogger(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 
-		// Pass the request to the actual route handler
 		next.ServeHTTP(w, r)
 
 		// Log the result after the handler finishes
